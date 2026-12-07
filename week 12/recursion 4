@@ -1,0 +1,91 @@
+#include<iostream>
+using namespace std;
+
+void print(int arr[],int index){
+    cout<<arr[index]<<" ";
+
+}
+int main(){
+    int arr[]={3,4,1,2,8};
+    for(int i=0;i<5;i++)
+    print(arr,i);
+}
+
+#include<iostream>
+using namespace std;
+
+void print(int arr[],int index)
+{
+    if(index==-1)
+    return;
+    cout<<arr[index]<<" ";
+    print(arr,index-1);
+
+}
+int main(){
+    int arr[]={3,4,1,2,8};
+    print(arr,4);
+
+}
+
+#include<iostream>
+using namespace std;
+ int sum(){
+    return arr[index];
+
+ }
+ int main(){
+    int arr[]={3,4,1,2,8};
+    int total=0;
+    for(int i=0;i<5;i++)
+    total+=sum(arr,i);
+    cout<<total;
+ }
+ #include<iostream>
+ using namespace std;
+ int sum(int arr[],int index,int n){
+    if(index==n)
+    return 0;
+
+    return arr[index]+sum(arr,index+1,n);
+ }
+ int main(){
+    int arr[]={3,4,1,8,2};
+    int total=0;
+    cout<<sum(arr,0,5);
+ }
+
+
+//  using for loop
+#include<iostream>
+using namespace std;
+int minelement(int arr[],int index){
+    return arr[index];
+}
+int main(){
+
+    int arr[]={3,4,1,2,8};
+    int num=arr[0];
+    for(int i=0;i<n;i++){
+        num=min(num,minelement(arr,i));
+
+    }
+    cout<<num;
+}
+
+//using recursion
+ #include<iostream>
+ using namespace std;
+ int minelement(int arr[],int index,int n){
+
+    if(index==n-1)
+    return arr[index];//last element returens it value and it is passed above
+
+    return min(arr[index],minelement(arr,index+1,n));
+
+}
+ int main(){
+    int arr[]={3,4,1,2,8};
+    minelement(arr,0,5);
+ }
+

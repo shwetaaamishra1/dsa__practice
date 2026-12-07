@@ -1,0 +1,97 @@
+//recursion in strings
+// check palindrome
+
+#include <iostream>
+using namespace std;
+
+bool checkPal(String str,int start,int end){
+    //base case
+
+    if(start>=end){
+        return 1;
+    }
+    //matching
+    if(str[start]==str[end]){
+       return checkPal(str,start+1,end-1);
+    }
+    //not matching
+    else{
+        return 0;
+    }
+}
+
+int main(){
+    String str="naman";
+    checkPal(str,0,4); 
+}
+
+// count vowels
+//only in lowercase
+
+#include<iostream>
+using namespace std;
+
+int countVowel(String str,int index)
+{
+    //base case
+    if(index==-1)
+    {
+        return 0;
+    }
+    if(str[index]=='a'||str[index]=='e'||str[index]=='i'||str[index]=='o'||str[index]=='u'){
+        return 1+countVowel(str,index-1);
+    }
+    else{
+        return countVowel(str,index-1);
+    }
+}
+
+int main(){
+    String str ="naman";
+    countVowel(str,4);  
+}
+
+
+// Reverse a string
+
+#include<iostream>
+using namespace std;
+
+void reverse(String &str,int start,int end){
+    //base case
+    if(start>=end){
+        return ;
+    }
+
+    char cha;
+    cha=str[start];
+    str[start]=str[end];
+    str[end]=cha;
+    
+    return reverse(str,start+1,end-1);
+}
+
+int main(){
+    String str="naman";
+    reverse(str,0,4);
+    cout<<str<<endl;
+}
+
+//change from lowercase to uppercase
+
+#include<iostream>
+using namespace std;
+
+void lowerToUp(String &str,int index){
+    if(index==0){
+        return;
+    }
+    str[index]='A'+str[index]-'a';
+    lowerToUp(str,index-1);
+}
+
+int main(){
+    String str="naman";
+    lowerToUp(str,5);
+    cout<<str<<endl;
+}
