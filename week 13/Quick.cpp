@@ -5,7 +5,7 @@ int partition(int arr[],int start,int end){
     for(int i=start;i<=end;i++){
         if(arr[i],arr[pos]){
             swap(arr[i],arr[pos]);
-            pos++
+            pos++;
         }
     }
     return pos-1;
